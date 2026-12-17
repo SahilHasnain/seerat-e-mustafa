@@ -2,44 +2,24 @@ import '@/global.css';
 
 import { Platform } from 'react-native';
 
+import { brand } from '@/lib/brand';
+
 export const Colors = {
-  light: {
-    text: '#28251E',
-    background: '#FBF8F1',
-    backgroundElement: '#FFFDF8',
-    backgroundSelected: '#F2ECDF',
-    backgroundMuted: '#F2ECDF',
-    textSecondary: '#5F5A50',
-    textTertiary: '#777266',
-    border: '#E6DFD1',
-    heroText: '#FBF8F1',
-    heroMuted: '#D8D0C1',
-  },
-  dark: {
-    text: '#F3EEE4',
-    background: '#1C1A16',
-    backgroundElement: '#25231E',
-    backgroundSelected: '#302D26',
-    backgroundMuted: '#2A2722',
-    textSecondary: '#D0C9BA',
-    textTertiary: '#A8A195',
-    border: '#3A3731',
-    heroText: '#FBF8F1',
-    heroMuted: '#D8D0C1',
-  },
+  light: brand.palette.light,
+  dark: brand.palette.dark,
 } as const;
 
 export type ThemeColor = keyof typeof Colors.light & keyof typeof Colors.dark;
 
 export const Palette = {
-  accent: '#A87532',
-  accentStrong: '#805522',
-  accentSoft: '#E8D6B5',
-  inkGreen: '#495748',
-  paper: '#EEE5D5',
-  line: '#E6DFD1',
-  danger: '#A24A3F',
-  white: '#FFFFFF',
+  accent: brand.palette.accent,
+  accentStrong: brand.palette.accentStrong,
+  accentSoft: brand.palette.accentSoft,
+  inkGreen: brand.palette.inkGreen,
+  paper: brand.palette.paper,
+  line: brand.palette.line,
+  danger: brand.palette.danger,
+  white: brand.palette.white,
 } as const;
 
 export const Fonts = Platform.select({

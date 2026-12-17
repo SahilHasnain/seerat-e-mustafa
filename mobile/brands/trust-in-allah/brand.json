@@ -1,0 +1,79 @@
+{
+  "id": "trust-in-allah",
+  "app": {
+    "name": "Trust in Allah",
+    "slug": "trust-in-allah",
+    "scheme": "trustinallah",
+    "shortName": "Trust",
+    "versionCode": 1
+  },
+  "assets": {
+    "icon": "./brands/trust-in-allah/assets/images/icon.png",
+    "splash": "./brands/trust-in-allah/assets/images/splash-icon.png",
+    "adaptiveForeground": "./brands/trust-in-allah/assets/images/android-icon-foreground.png",
+    "adaptiveBackground": "./brands/trust-in-allah/assets/images/android-icon-background.png",
+    "adaptiveMonochrome": "./brands/trust-in-allah/assets/images/android-icon-monochrome.png",
+    "favicon": "./brands/trust-in-allah/assets/images/favicon.png",
+    "cover": "./brands/trust-in-allah/assets/images/seerate-mustafa.png"
+  },
+  "splash": {
+    "backgroundColor": "#FBF8F1",
+    "imageWidth": 120
+  },
+  "storageNamespace": "trust-in-allah",
+  "ui": {
+    "tagline": "Trust and reliance on Allah",
+    "homeEyebrow": "TRUST IN ALLAH",
+    "homeTitle": "Trust in Allah",
+    "homeDescription": "This brand is ready for its source database. Complete content will appear here once it is added.",
+    "readYourWayEyebrow": "READ YOUR WAY",
+    "readYourWayDescription": "Use the progress bar to move anywhere in a book. Your place and reading settings are saved on this device.",
+    "libraryEyebrow": "LIBRARY",
+    "libraryTitle": "The collection",
+    "libraryDescription": "Content will appear here when the Trust in Allah database is added.",
+    "collectionTitle": "The collection",
+    "editionLabel": "edition",
+    "editionsLabel": "editions",
+    "searchEyebrow": "SEARCH",
+    "searchTitle": "Find a topic or phrase",
+    "searchDescription": "Search will work here once the source database is added.",
+    "searchSuggestions": [],
+    "emptyLibrary": "No content has been added yet.",
+    "bookDescriptions": {},
+    "fallbackBookDescription": "An edition in the Trust in Allah library."
+  },
+  "palette": {
+    "light": {
+      "text": "#28251E",
+      "background": "#FBF8F1",
+      "backgroundElement": "#FFFDF8",
+      "backgroundSelected": "#F2ECDF",
+      "backgroundMuted": "#F2ECDF",
+      "textSecondary": "#5F5A50",
+      "textTertiary": "#777266",
+      "border": "#E6DFD1",
+      "heroText": "#FBF8F1",
+      "heroMuted": "#D8D0C1"
+    },
+    "dark": {
+      "text": "#F3EEE4",
+      "background": "#1C1A16",
+      "backgroundElement": "#25231E",
+      "backgroundSelected": "#302D26",
+      "backgroundMuted": "#2A2722",
+      "textSecondary": "#D0C9BA",
+      "textTertiary": "#A8A195",
+      "border": "#3A3731",
+      "heroText": "#FBF8F1",
+      "heroMuted": "#D8D0C1"
+    },
+    "accent": "#A87532",
+    "accentStrong": "#805522",
+    "accentSoft": "#E8D6B5",
+    "inkGreen": "#495748",
+    "paper": "#EEE5D5",
+    "line": "#E6DFD1",
+    "danger": "#A24A3F",
+    "white": "#FFFFFF"
+  }
+}

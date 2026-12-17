@@ -1,0 +1,434 @@
+name: Android CI
+
+on:
+  pull_request:
+    paths:
+      - "mobile/**"
+      - "scripts/patch-android-application-id.mjs"
+      - "scripts/patch-android-release-signing.mjs"
+      - "Gemfile"
+      - "fastlane/**"
+      - ".github/workflows/android-ci.yml"
+  push:
+    branches: [main]
+    paths:
+      - "mobile/**"
+      - "scripts/patch-android-application-id.mjs"
+      - "scripts/patch-android-release-signing.mjs"
+      - "Gemfile"
+      - "fastlane/**"
+      - ".github/workflows/android-ci.yml"
+  workflow_dispatch:
+    inputs:
+      project_id:
+        description: Brand/project ID from mobile/brands, or all for parallel builds
+        required: true
+        default: seerat-e-mustafa
+        type: string
+      build_target:
+        description: Select a debug APK, preview APK, or production Play Store release
+        required: true
+        default: debug-apk
+        type: choice
+        options:
+          - debug-apk
+          - preview
+          - production
+      deploy_to_play:
+        description: Upload a production AAB to Google Play
+        required: true
+        default: false
+        type: boolean
+      increment_version_code:
+        description: Increment the selected brand's Android versionCode before building
+        required: true
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+concurrency:
+  group: android-ci-${{ github.event.inputs.project_id || 'seerat-e-mustafa' }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  prepare-build:
+    name: Select brands to build
+    runs-on: ubuntu-latest
+    outputs:
+      projects: ${{ steps.matrix.outputs.projects }}
+    defaults:
+      run:
+        working-directory: mobile
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Create build matrix
+        id: matrix
+        env:
+          PROJECT_SELECTION: ${{ github.event.inputs.project_id }}
+        run: |
+          node <<'NODE' >> "$GITHUB_OUTPUT"
+          const { projectIds } = require('./brands');
+
+          const selection = process.env.PROJECT_SELECTION;
+          const projects = process.env.GITHUB_EVENT_NAME !== 'workflow_dispatch'
+            ? ['seerat-e-mustafa']
+            : selection === 'all'
+              ? projectIds
+              : [selection || 'seerat-e-mustafa'];
+
+          for (const id of projects) {
+            if (!projectIds.includes(id)) {
+              throw new Error(`Unknown project "${id}". Available: ${projectIds.join(', ')}`);
+            }
+          }
+
+          console.log(`projects=${JSON.stringify(projects)}`);
+          NODE
+
+  increment-versions:
+    name: Increment Android versionCode
+    needs: prepare-build
+    if: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.increment_version_code == 'true' }}
+    runs-on: ubuntu-latest
+    outputs:
+      commit_sha: ${{ steps.commit.outputs.sha }}
+    defaults:
+      run:
+        working-directory: mobile
+        shell: bash
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Increment selected brand versionCode values and commit
+        id: commit
+        env:
+          PROJECTS_JSON: ${{ needs.prepare-build.outputs.projects }}
+        run: |
+          if [[ "$GITHUB_REF" != refs/heads/* ]]; then
+            echo "VersionCode increments can only be committed from a branch, not $GITHUB_REF"
+            exit 1
+          fi
+
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+
+          const projectIds = JSON.parse(process.env.PROJECTS_JSON);
+          for (const id of projectIds) {
+            const file = path.join('brands', id, 'brand.json');
+            if (!fs.existsSync(file)) {
+              throw new Error(`Unknown project "${id}": ${file} not found`);
+            }
+
+            const original = fs.readFileSync(file, 'utf8');
+            const brand = JSON.parse(original);
+            const current = Number(brand.app?.versionCode);
+            if (!Number.isInteger(current) || current <= 0) {
+              throw new Error(`Invalid app.versionCode in ${file}`);
+            }
+
+            brand.app.versionCode = current + 1;
+            fs.writeFileSync(file, JSON.stringify(brand, null, 2) + '\n');
+            console.log(`Incremented ${id} versionCode: ${current} -> ${brand.app.versionCode}`);
+          }
+          NODE
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          for file in brands/*/brand.json; do
+            if git diff --quiet -- "$file"; then continue; fi
+            git add "$file"
+          done
+
+          if git diff --cached --quiet; then
+            echo "No changes to commit"
+            exit 0
+          fi
+
+          git commit -m "chore: increment Android versionCode [skip ci]"
+          git push origin "HEAD:$GITHUB_REF"
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  build-android:
+    name: ${{ matrix.project_id }} / ${{ github.event.inputs.build_target || 'debug-apk' }}
+    needs: [prepare-build, increment-versions]
+    if: ${{ always() && needs.prepare-build.result == 'success' && (needs.increment-versions.result == 'success' || needs.increment-versions.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        project_id: ${{ fromJSON(needs.prepare-build.outputs.projects) }}
+    environment: android-${{ matrix.project_id }}
+    defaults:
+      run:
+        working-directory: mobile
+        shell: bash
+    env:
+      PROJECT_ID: ${{ matrix.project_id }}
+      BUILD_TARGET: ${{ github.event.inputs.build_target || 'debug-apk' }}
+      DEPLOY_TO_PLAY: ${{ github.event.inputs.deploy_to_play || 'false' }}
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
+      ANDROID_HOME: /usr/local/lib/android/sdk
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.increment-versions.outputs.commit_sha || github.sha }}
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - name: Setup Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Setup Ruby for Fastlane
+        if: ${{ env.BUILD_TARGET == 'production' && env.DEPLOY_TO_PLAY == 'true' }}
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+          bundler-cache: false
+
+      - name: Install Fastlane dependencies
+        if: ${{ env.BUILD_TARGET == 'production' && env.DEPLOY_TO_PLAY == 'true' }}
+        working-directory: .
+        run: bundle install --gemfile Gemfile
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Configure Firebase for Android push when selected brand requires it
+        env:
+          GOOGLE_SERVICES_JSON_BASE64: ${{ secrets.GOOGLE_SERVICES_JSON_BASE64 }}
+        run: |
+          if node -e 'const b=require("./brands").getProject(process.env.PROJECT_ID); process.exit(b.app?.googleServicesFile ? 0 : 1)'; then
+            : "${GOOGLE_SERVICES_JSON_BASE64:?Missing GOOGLE_SERVICES_JSON_BASE64 secret}"
+            printf '%s' "$GOOGLE_SERVICES_JSON_BASE64" | base64 --decode > google-services.json
+          fi
+
+      - name: Resolve selected Android identity
+        id: brand
+        env:
+          APP_PROJECT_ID: ${{ env.PROJECT_ID }}
+          APP_VARIANT: ${{ env.BUILD_TARGET }}
+          DEPLOY_TO_PLAY: ${{ env.DEPLOY_TO_PLAY }}
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const { getProject, projectIds } = require('./brands');
+
+          const projectId = process.env.APP_PROJECT_ID;
+          if (!projectIds.includes(projectId)) {
+            throw new Error(`Unknown project "${projectId}". Available: ${projectIds.join(', ')}`);
+          }
+
+          const brand = getProject(projectId);
+          const variant = process.env.APP_VARIANT;
+          if (!['debug-apk', 'preview', 'production'].includes(variant)) {
+            throw new Error(`Unknown build target: ${variant}`);
+          }
+          if (process.env.DEPLOY_TO_PLAY === 'true' && variant !== 'production') {
+            throw new Error('Google Play deployment is only available for production builds.');
+          }
+          if (!brand.app?.packageId) {
+            throw new Error(`Missing app.packageId in brands/${projectId}/brand.json; set it before Android builds.`);
+          }
+
+          const versionCode = Number(brand.app.versionCode);
+          if (!Number.isInteger(versionCode) || versionCode <= 0) {
+            throw new Error(`Invalid app.versionCode in brands/${projectId}/brand.json`);
+          }
+
+          const values = {
+            project_id: projectId,
+            package_id: brand.app.packageId,
+            app_name: brand.app.name,
+            version_code: String(versionCode),
+          };
+
+          for (const [key, value] of Object.entries(values)) {
+            const safe = String(value).replace(/%/g, '%25').replace(/\n/g, '%0A').replace(/\r/g, '%0D');
+            fs.appendFileSync(process.env.GITHUB_OUTPUT, `${key}=${safe}\n`);
+          }
+          NODE
+
+      - name: Validate selected Expo config
+        env:
+          APP_PROJECT_ID: ${{ env.PROJECT_ID }}
+          EXPO_PUBLIC_PROJECT_ID: ${{ env.PROJECT_ID }}
+          EXPECTED_PROJECT_ID: ${{ steps.brand.outputs.project_id }}
+          EXPECTED_PACKAGE_ID: ${{ steps.brand.outputs.package_id }}
+          EXPECTED_VERSION_CODE: ${{ steps.brand.outputs.version_code }}
+        run: |
+          APP_PROJECT_ID="$PROJECT_ID" EXPO_PUBLIC_PROJECT_ID="$PROJECT_ID" npx expo config --json > "$RUNNER_TEMP/expo-config.json"
+          node <<'NODE'
+          const fs = require('node:fs');
+
+          const config = JSON.parse(fs.readFileSync(`${process.env.RUNNER_TEMP}/expo-config.json`, 'utf8'));
+
+          if (config.extra?.projectId !== process.env.EXPECTED_PROJECT_ID) {
+            throw new Error('Expo config projectId does not match the selected brand');
+          }
+          if (config.extra?.brand?.id !== process.env.EXPECTED_PROJECT_ID) {
+            throw new Error('Expo config embedded brand does not match the selected brand');
+          }
+          if (config.android?.package !== process.env.EXPECTED_PACKAGE_ID) {
+            throw new Error('Expo config Android package does not match the selected brand');
+          }
+          if (Number(config.android?.versionCode) !== Number(process.env.EXPECTED_VERSION_CODE)) {
+            throw new Error('Expo config versionCode does not match the selected brand');
+          }
+          NODE
+
+      - name: Generate Android project
+        env:
+          APP_PROJECT_ID: ${{ env.PROJECT_ID }}
+          EXPO_PUBLIC_PROJECT_ID: ${{ env.PROJECT_ID }}
+          CI: "1"
+        run: npx expo prebuild --platform android --no-install --clean
+
+      - name: Configure build-specific application ID
+        if: ${{ env.BUILD_TARGET == 'debug-apk' || env.BUILD_TARGET == 'preview' }}
+        env:
+          ANDROID_PROJECT_DIR: android
+        run: node ../scripts/patch-android-application-id.mjs
+
+      - name: Prepare production credentials
+        if: ${{ env.BUILD_TARGET == 'production' }}
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          PLAY_STORE_JSON_BASE64: ${{ secrets.PLAY_STORE_JSON_BASE64 }}
+        run: |
+          required=(ANDROID_KEYSTORE_BASE64 ANDROID_KEYSTORE_PASSWORD ANDROID_KEY_ALIAS ANDROID_KEY_PASSWORD)
+          for name in "${required[@]}"; do
+            if [ -z "${!name}" ]; then
+              echo "Missing required GitHub Actions secret: $name"
+              exit 1
+            fi
+          done
+
+          printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > /tmp/release.keystore
+          keytool -list -keystore /tmp/release.keystore -storepass "$ANDROID_KEYSTORE_PASSWORD" -alias "$ANDROID_KEY_ALIAS" >/dev/null
+
+          if [ "$DEPLOY_TO_PLAY" = "true" ]; then
+            : "${PLAY_STORE_JSON_BASE64:?Missing PLAY_STORE_JSON_BASE64 secret}"
+            printf '%s' "$PLAY_STORE_JSON_BASE64" | base64 --decode > /tmp/play-store-key.json
+          fi
+
+      - name: Configure release signing
+        if: ${{ env.BUILD_TARGET == 'production' }}
+        env:
+          ANDROID_KEYSTORE_PATH: /tmp/release.keystore
+          ANDROID_PROJECT_DIR: android
+          ANDROID_VERSION_CODE: ${{ steps.brand.outputs.version_code }}
+        run: node ../scripts/patch-android-release-signing.mjs
+
+      - name: Build debug APK
+        if: ${{ env.BUILD_TARGET == 'debug-apk' }}
+        run: |
+          cd android
+          chmod +x ./gradlew
+          ./gradlew assembleDebug
+          artifact_path=$(find app/build/outputs/apk -type f -name '*development-debug.apk' -print -quit)
+          artifact_path=${artifact_path:-$(find app/build/outputs/apk -type f -name '*-debug.apk' -print -quit)}
+          artifact_path=${artifact_path:-$(find app/build/outputs/apk -type f -name 'app-debug.apk' -print -quit)}
+          if [ -z "$artifact_path" ]; then
+            echo "No debug APK was produced"
+            exit 1
+          fi
+          echo "ARTIFACT_PATH=$GITHUB_WORKSPACE/mobile/android/$artifact_path" >> "$GITHUB_ENV"
+
+      - name: Build preview APK
+        if: ${{ env.BUILD_TARGET == 'preview' }}
+        run: |
+          cd android
+          chmod +x ./gradlew
+          mkdir -p "$HOME/.android"
+          if [ ! -f "$HOME/.android/debug.keystore" ]; then
+            keytool -genkey -v -keystore "$HOME/.android/debug.keystore" -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US" -noprompt
+          fi
+          ./gradlew assembleRelease -Pandroid.injected.signing.store.file=$HOME/.android/debug.keystore -Pandroid.injected.signing.store.password=android -Pandroid.injected.signing.store.type=JKS -Pandroid.injected.signing.key.alias=androiddebugkey -Pandroid.injected.signing.key.password=android
+
+          artifact_path=$(find app/build/outputs/apk -type f -name '*preview-release.apk' -print -quit)
+          artifact_path=${artifact_path:-$(find app/build/outputs/apk -type f -name '*-release.apk' -print -quit)}
+          artifact_path=${artifact_path:-$(find app/build/outputs/apk -type f -name 'app-release.apk' -print -quit)}
+          if [ -z "$artifact_path" ]; then
+            echo "No preview APK was produced"
+            exit 1
+          fi
+          echo "ARTIFACT_PATH=$GITHUB_WORKSPACE/mobile/android/$artifact_path" >> "$GITHUB_ENV"
+
+      - name: Build production App Bundle
+        if: ${{ env.BUILD_TARGET == 'production' }}
+        env:
+          ANDROID_KEYSTORE_PATH: /tmp/release.keystore
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          cd android
+          chmod +x ./gradlew
+          ./gradlew bundleRelease
+          aab_path=$(find app/build/outputs/bundle -type f -name '*production-release.aab' -print -quit)
+          aab_path=${aab_path:-$(find app/build/outputs/bundle -type f -name '*.aab' -print -quit)}
+          if [ -z "$aab_path" ]; then
+            echo "No production AAB was produced"
+            exit 1
+          fi
+          echo "AAB_PATH=$GITHUB_WORKSPACE/mobile/android/$aab_path" >> "$GITHUB_ENV"
+
+      - name: Upload debug APK artifact
+        if: ${{ env.BUILD_TARGET == 'debug-apk' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-${{ matrix.project_id }}-debug-apk-${{ github.run_number }}
+          path: ${{ env.ARTIFACT_PATH }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload preview APK artifact
+        if: ${{ env.BUILD_TARGET == 'preview' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-${{ matrix.project_id }}-preview-apk-${{ github.run_number }}
+          path: ${{ env.ARTIFACT_PATH }}
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload production AAB artifact
+        if: ${{ env.BUILD_TARGET == 'production' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-${{ matrix.project_id }}-production-aab-${{ github.run_number }}
+          path: ${{ env.AAB_PATH }}
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Deploy production bundle to Google Play
+        if: ${{ env.BUILD_TARGET == 'production' && env.DEPLOY_TO_PLAY == 'true' }}
+        working-directory: .
+        env:
+          SUPPLY_JSON_KEY: /tmp/play-store-key.json
+          ANDROID_APPLICATION_ID: ${{ steps.brand.outputs.package_id }}
+          PLAY_TRACK: ${{ vars.PLAY_TRACK || 'production' }}
+          AAB_PATH: ${{ env.AAB_PATH }}
+          # The AAB was already built by Gradle, so Fastlane must not run Gradle again.
+          SKIP_ANDROID_BUILD: "true"
+        run: |
+          bundle exec fastlane android deploy

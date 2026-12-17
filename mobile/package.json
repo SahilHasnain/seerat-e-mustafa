@@ -35,10 +35,13 @@
     "typescript": "~6.0.3"
   },
   "scripts": {
-    "start": "expo start",
-    "android": "expo start --android",
-    "ios": "expo start --ios",
-    "web": "expo start --web",
+    "start": "node scripts/project.js start",
+    "android": "node scripts/project.js start --android",
+    "ios": "node scripts/project.js start --ios",
+    "web": "node scripts/project.js start --web",
+    "project:start": "node scripts/project.js start",
+    "project:config": "node scripts/project.js config",
+    "project:build": "node scripts/project.js build",
     "lint": "expo lint",
     "typecheck": "tsc --noEmit",
     "prepare-content": "python scripts/prepare-content.py",

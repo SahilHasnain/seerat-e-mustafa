@@ -1,0 +1,85 @@
+{
+  "id": "seerat-e-mustafa",
+  "app": {
+    "name": "Seerat e Mustafa",
+    "slug": "seerat-e-mustafa",
+    "scheme": "seeratemustafa",
+    "shortName": "Seerat",
+    "versionCode": 1
+  },
+  "assets": {
+    "icon": "./brands/seerat-e-mustafa/assets/images/icon.png",
+    "splash": "./brands/seerat-e-mustafa/assets/images/splash-icon.png",
+    "adaptiveForeground": "./brands/seerat-e-mustafa/assets/images/android-icon-foreground.png",
+    "adaptiveBackground": "./brands/seerat-e-mustafa/assets/images/android-icon-background.png",
+    "adaptiveMonochrome": "./brands/seerat-e-mustafa/assets/images/android-icon-monochrome.png",
+    "favicon": "./brands/seerat-e-mustafa/assets/images/favicon.png",
+    "cover": "./brands/seerat-e-mustafa/assets/images/seerate-mustafa.png"
+  },
+  "splash": {
+    "backgroundColor": "#FBF8F1",
+    "imageWidth": 120
+  },
+  "storageNamespace": "seerat-e-mustafa",
+  "ui": {
+    "tagline": "A Seerat library",
+    "homeEyebrow": "THE SEERAT LIBRARY",
+    "homeTitle": "Stories of the Beloved Messenger ﷺ",
+    "homeDescription": "Read complete Seerat books in their original wording, one calm topic after another.",
+    "readYourWayEyebrow": "READ YOUR WAY",
+    "readYourWayDescription": "Use the progress bar to move anywhere in a book. Your place and reading settings are saved on this device.",
+    "libraryEyebrow": "LIBRARY",
+    "libraryTitle": "Every Seerat edition",
+    "libraryDescription": "Browse by book or language. Each edition keeps its own reading place.",
+    "collectionTitle": "The collection",
+    "editionLabel": "edition",
+    "editionsLabel": "editions",
+    "searchEyebrow": "SEARCH",
+    "searchTitle": "Find a topic or phrase",
+    "searchDescription": "Search across every Seerat edition in the library.",
+    "searchSuggestions": ["Seerat", "Hijrat", "Badr", "Uhud", "Shifa"],
+    "emptyLibrary": "No edition matches that search.",
+    "bookDescriptions": {
+      "seerate-mustafa": "A Roman Urdu Seerat of the Beloved Messenger ﷺ, arranged into topics for calm, continuous reading.",
+      "shifa-shareef-english": "An accessible English edition of Imam Qadi Iyad's Shifa Shareef.",
+      "shifa-shareef-roman-urdu": "Shifa Shareef in Roman Urdu, with the complete text preserved edition by edition.",
+      "shifa-shareef-urdu-vol-1": "The first Urdu volume of Shifa Shareef, with its original Arabic and Urdu text.",
+      "shifa-shareef-urdu-vol-2": "The second Urdu volume of Shifa Shareef, with its original Arabic and Urdu text."
+    },
+    "fallbackBookDescription": "An edition in the Seerat library."
+  },
+  "palette": {
+    "light": {
+      "text": "#28251E",
+      "background": "#FBF8F1",
+      "backgroundElement": "#FFFDF8",
+      "backgroundSelected": "#F2ECDF",
+      "backgroundMuted": "#F2ECDF",
+      "textSecondary": "#5F5A50",
+      "textTertiary": "#777266",
+      "border": "#E6DFD1",
+      "heroText": "#FBF8F1",
+      "heroMuted": "#D8D0C1"
+    },
+    "dark": {
+      "text": "#F3EEE4",
+      "background": "#1C1A16",
+      "backgroundElement": "#25231E",
+      "backgroundSelected": "#302D26",
+      "backgroundMuted": "#2A2722",
+      "textSecondary": "#D0C9BA",
+      "textTertiary": "#A8A195",
+      "border": "#3A3731",
+      "heroText": "#FBF8F1",
+      "heroMuted": "#D8D0C1"
+    },
+    "accent": "#A87532",
+    "accentStrong": "#805522",
+    "accentSoft": "#E8D6B5",
+    "inkGreen": "#495748",
+    "paper": "#EEE5D5",
+    "line": "#E6DFD1",
+    "danger": "#A24A3F",
+    "white": "#FFFFFF"
+  }
+}

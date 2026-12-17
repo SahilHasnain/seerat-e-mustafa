@@ -5,6 +5,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import AppHeader from '@/components/app-header';
 import { BodyText, Card, Eyebrow, Heading, useAppColors } from '@/components/ui';
 import { Fonts, Palette } from '@/constants/theme';
+import { brand } from '@/lib/brand';
 import { books, searchBooks } from '@/lib/content';
 
 const ALL_BOOKS = 'all';
@@ -34,9 +35,9 @@ export default function SearchScreen() {
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.content}>
       <AppHeader showSearch={false} />
       <View style={styles.intro}>
-        <Eyebrow>SEARCH</Eyebrow>
-        <Heading style={styles.title}>Find a topic or phrase</Heading>
-        <BodyText>Search across every Seerat edition in the library.</BodyText>
+        <Eyebrow>{brand.ui.searchEyebrow}</Eyebrow>
+        <Heading style={styles.title}>{brand.ui.searchTitle}</Heading>
+        <BodyText>{brand.ui.searchDescription}</BodyText>
       </View>
 
       <View style={[styles.searchBox, { backgroundColor: colors.backgroundElement, borderColor: colors.border }]}>
@@ -133,7 +134,11 @@ export default function SearchScreen() {
       ) : (
         <Card style={styles.hint}>
           <Eyebrow>SUGGESTIONS</Eyebrow>
-          <BodyText>Try “Seerat”, “Hijrat”, “Badr”, “Uhud”, or “Shifa”.</BodyText>
+          <BodyText>
+            {brand.ui.searchSuggestions.length > 0
+              ? `Try ${brand.ui.searchSuggestions.map((item) => `“${item}”`).join(', ')}.`
+              : brand.ui.emptyLibrary}
+          </BodyText>
         </Card>
       )}
     </ScrollView>

@@ -17,6 +17,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 
 import { Eyebrow, Heading, Page, useAppColors } from '@/components/ui';
 import { Fonts, MaxContentWidth, Palette, ReadingWidth } from '@/constants/theme';
+import { brand } from '@/lib/brand';
 import { getBook, getSectionSummary, normalizeSearchText } from '@/lib/content';
 import type { Book, BookBlock, BookSection, SourceRun } from '@/lib/content-types';
 import {
@@ -243,7 +244,8 @@ function Reader({ book, requestedSectionNo }: { book: Book; requestedSectionNo?:
   };
 
   const changeLineSpacing = (delta: number) => {
-    updateSettings({ lineSpacing: Math.min(2.2, Math.max(1.6, Number((settings.lineSpacing + delta).toFixed(2)))) });
+    const next = Math.round((settings.lineSpacing + delta) * 10) / 10;
+    updateSettings({ lineSpacing: Math.min(2.2, Math.max(1.6, next)) });
   };
 
   const isSaved = bookmarks.some((item) => item.id === `${book.slug}:${currentSection.number}`);
@@ -339,7 +341,7 @@ function Reader({ book, requestedSectionNo }: { book: Book; requestedSectionNo?:
             </View>
           ))}
 
-          <Text style={[styles.endMark, { color: colors.textTertiary }]}>End of this edition</Text>
+          <Text style={[styles.endMark, { color: colors.textTertiary }]}>End of this {brand.ui.editionLabel}</Text>
         </View>
       </ScrollView>
 
@@ -353,6 +355,9 @@ function Reader({ book, requestedSectionNo }: { book: Book; requestedSectionNo?:
           accessibilityRole="adjustable"
           accessibilityLabel="Reading progress"
           accessibilityValue={{ min: 0, max: 100, now: Math.round(scrollRatio * 100) }}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={Math.round(scrollRatio * 100)}
           hitSlop={{ top: 8, bottom: 8, left: 0, right: 0 }}
           onLayout={handleProgressLayout}
           {...progressPanResponder.panHandlers}

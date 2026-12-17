@@ -1,6 +1,8 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const PREFIX = 'seerat-e-mustafa:';
+import { STORAGE_NAMESPACE } from '@/lib/brand';
+
+const PREFIX = `${STORAGE_NAMESPACE}:`;
 const SETTINGS_KEY = `${PREFIX}settings`;
 const PROGRESS_KEY = `${PREFIX}progress`;
 const LAST_READ_KEY = `${PREFIX}last-read`;
@@ -39,7 +41,7 @@ export type SavedBookmark = {
 
 export const defaultSettings: ReaderSettings = {
   fontSize: 17,
-  lineSpacing: 1.85,
+  lineSpacing: 1.8,
 };
 
 async function readJson<T>(key: string): Promise<T | null> {

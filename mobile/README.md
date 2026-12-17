@@ -1,6 +1,8 @@
-# Seerat e Mustafa — Mobile
+# Seerat library — Mobile
 
-A standalone Expo app for the Seerat library. It includes the same five editions as the web app:
+A standalone Expo app with one shared reader and two brands. `seerat-e-mustafa` includes the same five editions as the web app; `trust-in-allah` is scaffolded and waiting for its source DB. See [BRANDS.md](./BRANDS.md) for brand selection, assets, and build commands.
+
+The Seerat e Mustafa brand includes:
 
 - Seerate Mustafa (Roman Urdu)
 - Shifa Shareef — English Translation
@@ -19,19 +21,20 @@ A standalone Expo app for the Seerat library. It includes the same five editions
 
 ## Assets and content
 
-Book data is generated from the web app's JSON sources into `assets/data/`. App icons and the Seerate Mustafa cover are copied from the web app's `public/` folder.
+Book data is generated from the web app's JSON sources into `brands/seerat-e-mustafa/assets/data/`. App icons and the Seerate Mustafa cover are copied from the web app's `public/` folder into the selected brand's assets.
 
 ```bash
 npm run prepare-content
 ```
 
-This copies the assets and regenerates `src/data/books.generated.ts`. Internal PDF and printed-page metadata is intentionally excluded.
+This regenerates `brands/seerat-e-mustafa/content/books.generated.ts`. Internal PDF and printed-page metadata is intentionally excluded.
 
 ## Development
 
 ```bash
 npm install
 npm start
+npm run project:start -- trust-in-allah
 ```
 
 ## Checks
@@ -39,5 +42,6 @@ npm start
 ```bash
 npm run typecheck
 npm run lint
-npx expo export --platform web
+APP_PROJECT_ID=seerat-e-mustafa EXPO_PUBLIC_PROJECT_ID=seerat-e-mustafa npx expo export --platform web --output-dir dist/seerat-e-mustafa
+APP_PROJECT_ID=trust-in-allah EXPO_PUBLIC_PROJECT_ID=trust-in-allah npx expo export --platform web --output-dir dist/trust-in-allah
 ```

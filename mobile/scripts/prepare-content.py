@@ -6,11 +6,12 @@ import shutil
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+BRAND_ROOT = ROOT / "brands" / "seerat-e-mustafa"
 SOURCE_BOOKS = ROOT.parent / "content" / "books"
 SOURCE_PUBLIC = ROOT.parent / "public"
-DATA_DIR = ROOT / "assets" / "data"
-IMAGE_DIR = ROOT / "assets" / "images"
-GENERATED_FILE = ROOT / "src" / "data" / "books.generated.ts"
+DATA_DIR = BRAND_ROOT / "assets" / "data"
+IMAGE_DIR = BRAND_ROOT / "assets" / "images"
+GENERATED_FILE = BRAND_ROOT / "content" / "books.generated.ts"
 
 KEEP_BOOK_KEYS = ("slug", "title", "author", "language", "subtitle")
 KEEP_BLOCK_KEYS = (
@@ -94,7 +95,7 @@ def main() -> None:
         "",
     ]
     for slug, import_name in books:
-        lines.append(f"import {import_name} from '@/assets/data/{slug}.json';")
+        lines.append(f"import {import_name} from '../assets/data/{slug}.json';")
     lines.extend([
         "",
         "export const sourceBooks: readonly SourceBook[] = [",

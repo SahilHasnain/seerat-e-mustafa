@@ -6,6 +6,7 @@ import AppHeader from '@/components/app-header';
 import BookCover from '@/components/book-cover';
 import { BodyText, Card, Eyebrow, Heading, Pill, useAppColors } from '@/components/ui';
 import { Fonts } from '@/constants/theme';
+import { brand } from '@/lib/brand';
 import { books, getBookProgressLabel, getLanguages, normalizeSearchText } from '@/lib/content';
 
 export default function LibraryScreen() {
@@ -28,9 +29,9 @@ export default function LibraryScreen() {
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={styles.content}>
       <AppHeader />
       <View style={styles.intro}>
-        <Eyebrow>LIBRARY</Eyebrow>
-        <Heading style={styles.title}>Every Seerat edition</Heading>
-        <BodyText>Browse by book or language. Each edition keeps its own reading place.</BodyText>
+        <Eyebrow>{brand.ui.libraryEyebrow}</Eyebrow>
+        <Heading style={styles.title}>{brand.ui.libraryTitle}</Heading>
+        <BodyText>{brand.ui.libraryDescription}</BodyText>
       </View>
 
       <View style={[styles.searchBox, { backgroundColor: colors.backgroundElement, borderColor: colors.border }]}>
@@ -67,7 +68,7 @@ export default function LibraryScreen() {
       </ScrollView>
 
       <Text style={[styles.count, { color: colors.textTertiary }]}>
-        {filtered.length} {filtered.length === 1 ? 'edition' : 'editions'}
+        {filtered.length} {filtered.length === 1 ? brand.ui.editionLabel : brand.ui.editionsLabel}
       </Text>
 
       {filtered.map((book) => (
@@ -91,7 +92,7 @@ export default function LibraryScreen() {
 
       {filtered.length === 0 ? (
         <Card style={styles.empty}>
-          <BodyText>No edition matches that search.</BodyText>
+          <BodyText>{brand.ui.emptyLibrary}</BodyText>
         </Card>
       ) : null}
     </ScrollView>

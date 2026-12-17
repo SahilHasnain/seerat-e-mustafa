@@ -1,12 +1,12 @@
-import { sourceBooks } from '@/data/books.generated';
 import type { Book, BookBlock, BookSearchResult, BookSection, SourceBlock, SourceBook, SourceSection } from '@/lib/content-types';
+import { brand, projectId } from '@/lib/brand';
 
-const descriptions: Record<string, string> = {
-  'seerate-mustafa': 'A Roman Urdu Seerat of the Beloved Messenger ﷺ, arranged into topics for calm, continuous reading.',
-  'shifa-shareef-english': "An accessible English edition of Imam Qadi Iyad's Shifa Shareef.",
-  'shifa-shareef-roman-urdu': 'Shifa Shareef in Roman Urdu, with the complete text preserved edition by edition.',
-  'shifa-shareef-urdu-vol-1': 'The first Urdu volume of Shifa Shareef, with its original Arabic and Urdu text.',
-  'shifa-shareef-urdu-vol-2': 'The second Urdu volume of Shifa Shareef, with its original Arabic and Urdu text.',
+import { sourceBooks as seeratSourceBooks } from '../../brands/seerat-e-mustafa/content/books.generated';
+import { sourceBooks as trustSourceBooks } from '../../brands/trust-in-allah/content/books.generated';
+
+const sourceBooksByBrand: Record<string, readonly SourceBook[]> = {
+  'seerat-e-mustafa': seeratSourceBooks,
+  'trust-in-allah': trustSourceBooks,
 };
 
 function blockText(block: SourceBlock): string {
@@ -57,14 +57,16 @@ function prepareBook(source: SourceBook): Book {
     author: source.author,
     language: source.language || 'Unknown',
     subtitle: source.subtitle,
-    description: descriptions[source.slug] || `${source.language || 'Seerat'} edition in the Seerat library.`,
+    description: brand.ui.bookDescriptions[source.slug] || brand.ui.fallbackBookDescription,
     sections,
     sectionCount: sections.length,
     isRtl: source.language === 'Urdu' || source.language === 'Arabic',
   };
 }
 
-export const books: readonly Book[] = sourceBooks.map(prepareBook);
+const selectedSourceBooks = sourceBooksByBrand[projectId] ?? seeratSourceBooks;
+
+export const books: readonly Book[] = selectedSourceBooks.map(prepareBook);
 
 export function getBook(slug: string | undefined | null): Book | undefined {
   if (!slug) return undefined;

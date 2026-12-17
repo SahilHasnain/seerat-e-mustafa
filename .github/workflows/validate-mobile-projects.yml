@@ -1,0 +1,86 @@
+name: Validate mobile projects
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  expo-config:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: mobile/package-lock.json
+
+      - run: npm ci
+
+      - name: Validate brand wiring
+        run: |
+          set -euo pipefail
+          node <<'NODE'
+          const fs = require('node:fs');
+          const { projectIds } = require('./brands');
+
+          if (projectIds.length === 0) {
+            throw new Error('No brands discovered under brands/');
+          }
+
+          const brandSource = fs.readFileSync('src/lib/brand.ts', 'utf8');
+          const contentSource = fs.readFileSync('src/lib/content.ts', 'utf8');
+
+          for (const id of projectIds) {
+            if (!fs.existsSync(`brands/${id}/content/books.generated.ts`)) {
+              throw new Error(`Missing content file for brand ${id}: brands/${id}/content/books.generated.ts`);
+            }
+            if (!brandSource.includes(`'${id}'`)) {
+              throw new Error(`Brand ${id} is not registered in src/lib/brand.ts`);
+            }
+            if (!contentSource.includes(`'${id}'`)) {
+              throw new Error(`Brand ${id} is not registered in src/lib/content.ts`);
+            }
+            console.log(`Wired brand: ${id}`);
+          }
+          NODE
+
+      - name: Validate every discovered project config
+        run: |
+          set -euo pipefail
+          mapfile -t project_ids < <(node -e 'process.stdout.write(require("./brands").projectIds.join("\n"))')
+          test "${#project_ids[@]}" -gt 0
+
+          for project_id in "${project_ids[@]}"; do
+            config_file="${RUNNER_TEMP}/expo-config-${project_id}.json"
+            echo "Validating ${project_id}"
+            APP_PROJECT_ID="$project_id" EXPO_PUBLIC_PROJECT_ID="$project_id" npx expo config --json > "$config_file"
+            PROJECT_ID="$project_id" CONFIG_FILE="$config_file" node <<'NODE'
+            const fs = require('node:fs');
+            const { getProject } = require('./brands');
+
+            const projectId = process.env.PROJECT_ID;
+            const config = JSON.parse(fs.readFileSync(process.env.CONFIG_FILE, 'utf8'));
+            const brand = getProject(projectId);
+
+            if (config.extra?.projectId !== projectId) {
+              throw new Error(`Config projectId does not match ${projectId}`);
+            }
+            if (config.extra?.brand?.id !== brand.id) {
+              throw new Error(`Embedded brand id does not match ${projectId}`);
+            }
+            if (config.name !== brand.app.name || config.slug !== brand.app.slug || config.scheme !== brand.app.scheme) {
+              throw new Error(`App identity does not match ${projectId}`);
+            }
+            if (brand.app.packageId && config.android?.package !== brand.app.packageId) {
+              throw new Error(`Android package does not match ${projectId}`);
+            }
+            console.log(`Validated ${projectId}: ${config.name}`);
+            NODE
+          done

@@ -34,6 +34,10 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+## Mobile brand app
+
+The Expo app in [`mobile/`](./mobile/) is a separate brand project with one shared reader. It currently includes `seerat-e-mustafa` and a `trust-in-allah` brand awaiting its source DB. See [`mobile/BRANDS.md`](./mobile/BRANDS.md) for brand selection, assets, storage namespaces, and build commands.
+
 ## Checks
 
 ```bash

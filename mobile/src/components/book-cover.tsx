@@ -5,7 +5,7 @@ import { Fonts, Palette } from '@/constants/theme';
 import type { Book } from '@/lib/content-types';
 
 const covers: Record<string, ImageSourcePropType> = {
-  'seerate-mustafa': require('@/assets/images/seerate-mustafa.png'),
+  'seerate-mustafa': require('../../brands/seerat-e-mustafa/assets/images/seerate-mustafa.png'),
 };
 
 export default function BookCover({

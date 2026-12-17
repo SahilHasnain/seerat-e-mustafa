@@ -6,6 +6,7 @@ import AppHeader from '@/components/app-header';
 import BookCover from '@/components/book-cover';
 import { AppButton, BodyText, Card, Eyebrow, Heading, Pill, SectionTitle, useAppColors } from '@/components/ui';
 import { Fonts, MaxContentWidth, Palette } from '@/constants/theme';
+import { brand } from '@/lib/brand';
 import { books, getBook, getBookProgressLabel } from '@/lib/content';
 import { getLastRead, type LastRead } from '@/lib/storage';
 
@@ -35,12 +36,16 @@ export default function HomeScreen() {
       <AppHeader />
 
       <View style={styles.hero}>
-        <Eyebrow>THE SEERAT LIBRARY</Eyebrow>
-        <Heading style={styles.title}>Stories of the Beloved Messenger ﷺ</Heading>
-        <BodyText style={styles.lead}>
-          Read complete Seerat books in their original wording, one calm topic after another.
-        </BodyText>
+        <Eyebrow>{brand.ui.homeEyebrow}</Eyebrow>
+        <Heading style={styles.title}>{brand.ui.homeTitle}</Heading>
+        <BodyText style={styles.lead}>{brand.ui.homeDescription}</BodyText>
       </View>
+
+      {books.length === 0 ? (
+        <Card style={styles.note}>
+          <BodyText>{brand.ui.emptyLibrary}</BodyText>
+        </Card>
+      ) : null}
 
       {canContinue && lastBook ? (
         <Pressable
@@ -69,7 +74,7 @@ export default function HomeScreen() {
             <BookCover book={featured} width={126} height={178} />
           </View>
           <View style={styles.featureCopy}>
-            <Eyebrow>FEATURED EDITION</Eyebrow>
+            <Eyebrow>FEATURED {brand.ui.editionLabel.toUpperCase()}</Eyebrow>
             <Heading style={styles.featureTitle}>{featured.title}</Heading>
             <Text style={[styles.featureAuthor, { color: colors.textTertiary }]}>{featured.author}</Text>
             <BodyText style={styles.featureDescription}>{featured.description}</BodyText>
@@ -83,7 +88,14 @@ export default function HomeScreen() {
         </Card>
       ) : null}
 
-      <SectionTitle title="The collection" action={<Text style={[styles.count, { color: colors.textTertiary }]}>{books.length} books</Text>} />
+      <SectionTitle
+        title={brand.ui.collectionTitle}
+        action={
+          <Text style={[styles.count, { color: colors.textTertiary }]}>
+            {books.length} {books.length === 1 ? brand.ui.editionLabel : brand.ui.editionsLabel}
+          </Text>
+        }
+      />
       <View style={styles.collection}>
         {books.map((book) => (
           <Pressable
@@ -106,10 +118,8 @@ export default function HomeScreen() {
       </View>
 
       <Card style={styles.note}>
-        <Eyebrow>READ YOUR WAY</Eyebrow>
-        <BodyText>
-          Use the progress bar to move anywhere in a book. Your place and reading settings are saved on this device.
-        </BodyText>
+        <Eyebrow>{brand.ui.readYourWayEyebrow}</Eyebrow>
+        <BodyText>{brand.ui.readYourWayDescription}</BodyText>
       </Card>
     </ScrollView>
   );
