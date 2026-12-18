@@ -63,16 +63,12 @@ export default function HomeScreen() {
               {lastBook.title} · {Math.round((lastRead?.ratio ?? 0) * 100)}%
             </Text>
           </View>
-          <Text style={{ color: Palette.accentStrong, fontSize: 22 }}>→</Text>
+           <Text style={{ color: Palette.accentStrong, fontSize: 22 }}>{'>'}</Text>
         </Pressable>
       ) : null}
 
       {featured ? (
         <Card style={styles.feature}>
-          <View style={styles.featureArt}>
-            <View style={[styles.featureGlow, { backgroundColor: Palette.accentSoft }]} />
-            <BookCover book={featured} width={126} height={178} />
-          </View>
           <View style={styles.featureCopy}>
             <Eyebrow>FEATURED {brand.ui.editionLabel.toUpperCase()}</Eyebrow>
             <Heading style={styles.featureTitle}>{featured.title}</Heading>
@@ -82,7 +78,7 @@ export default function HomeScreen() {
               style={styles.featureButton}
               onPress={() => router.push(`/book/${featured.slug}`)}
               accessibilityLabel={`Read ${featured.title}`}>
-              {canContinue && lastBook?.slug === featured.slug ? 'Continue reading' : 'Start reading'} →
+              {canContinue && lastBook?.slug === featured.slug ? 'Continue reading' : 'Start reading'} {'>'}
             </AppButton>
           </View>
         </Card>
@@ -112,7 +108,7 @@ export default function HomeScreen() {
                 <Text style={[styles.bookMeta, { color: colors.textTertiary }]}>{getBookProgressLabel(book)}</Text>
               </View>
             </View>
-            <Text style={[styles.rowArrow, { color: Palette.accent }]}>→</Text>
+            <Text style={[styles.rowArrow, { color: Palette.accent }]}>{'>'}</Text>
           </Pressable>
         ))}
       </View>
@@ -143,10 +139,8 @@ const styles = StyleSheet.create({
   resumeText: { flex: 1, gap: 3 },
   resumeTitle: { fontFamily: Fonts.serif, fontSize: 20 },
   resumeMeta: { fontSize: 12 },
-  feature: { padding: 0, overflow: 'hidden', flexDirection: 'row' },
-  featureArt: { width: 168, alignItems: 'center', justifyContent: 'center', backgroundColor: '#F2ECDF', paddingVertical: 24 },
-  featureGlow: { position: 'absolute', width: 130, height: 130, borderRadius: 65, opacity: 0.7 },
-  featureCopy: { flex: 1, padding: 20, gap: 8 },
+  feature: { padding: 16 },
+  featureCopy: { gap: 6 },
   featureTitle: { fontSize: 28, lineHeight: 34 },
   featureAuthor: { fontSize: 12 },
   featureDescription: { fontSize: 13, lineHeight: 21 },

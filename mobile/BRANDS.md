@@ -7,7 +7,8 @@ The Expo app uses one shared codebase and one shared reading experience. A brand
 | ID | App name | Android package | EAS project ID | Content |
 | --- | --- | --- | --- | --- |
 | `seerat-e-mustafa` | Seerat e Mustafa | _unset_ | _unset_ | 5 editions from the Seerat library |
-| `trust-in-allah` | Trust in Allah | _unset_ | _unset_ | Placeholder; source DB pending |
+| `trust-in-allah` | Trust in Allah | _unset_ | _unset_ | Tawakkul: The Missing Peace in the Journey of Life |
+| `qalam-e-raza-ke-shahkar` | Qalam e Raza Ke Shahkar | _unset_ | _unset_ | Al Amnu wal Ula, Addawlatul Makkiyyah |
 
 ## Layout
 
@@ -34,6 +35,7 @@ brands/
 ```bash
 npm start                                    # default brand (seerat-e-mustafa)
 npm run project:start -- trust-in-allah      # explicit brand
+npm run project:start -- qalam-e-raza-ke-shahkar
 npm run project:config -- trust-in-allah     # resolved config
 npm run project:build -- seerat-e-mustafa --platform android --profile production
 ```
@@ -59,6 +61,6 @@ Keys are `<namespace>:settings`, `<namespace>:progress`, `<namespace>:last-read`
 - `.github/workflows/android-ci.yml` accepts a `project_id` input (`all` builds every brand in parallel). Pull-request and push builds use `seerat-e-mustafa`. Set `app.packageId` in `brands/<id>/brand.json` before building that brand in CI.
 - Production Android builds upload an AAB artifact. Google Play upload only runs when `deploy_to_play` is selected, and uses the selected brand's `app.packageId`.
 
-## Adding the Trust in Allah database
+## Adding more Trust in Allah books
 
-When the source DB arrives, export it into `brands/trust-in-allah/assets/data/` using the same `SourceBook` shape as the existing JSON files, then update `brands/trust-in-allah/content/books.generated.ts` to import the generated files. Set the brand's `app.packageId` and `app.easProjectId` in `brands/trust-in-allah/brand.json` before building a store app.
+Add source exports into `brands/trust-in-allah/assets/data/` using the same `SourceBook` shape as the existing JSON file, then update `brands/trust-in-allah/content/books.generated.ts` to import them. Set the brand's `app.packageId` and `app.easProjectId` in `brands/trust-in-allah/brand.json` before building a store app.

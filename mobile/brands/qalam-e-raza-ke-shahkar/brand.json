@@ -1,0 +1,92 @@
+{
+  "id": "qalam-e-raza-ke-shahkar",
+  "app": {
+    "name": "Qalam e Raza Ke Shahkar",
+    "slug": "qalam-e-raza-ke-shahkar",
+    "scheme": "qalamerazakehshahkar",
+    "shortName": "Qalam e Raza"
+  },
+  "assets": {
+    "icon": "./brands/qalam-e-raza-ke-shahkar/assets/images/icon.png",
+    "splash": "./brands/qalam-e-raza-ke-shahkar/assets/images/icon.png",
+    "adaptiveForeground": "./brands/qalam-e-raza-ke-shahkar/assets/images/icon.png",
+    "adaptiveBackground": "./brands/qalam-e-raza-ke-shahkar/assets/images/icon.png",
+    "adaptiveMonochrome": "./brands/qalam-e-raza-ke-shahkar/assets/images/icon.png",
+    "favicon": "./brands/qalam-e-raza-ke-shahkar/assets/images/icon.png",
+    "cover": "./brands/trust-in-allah/assets/images/seerate-mustafa.png"
+  },
+  "splash": {
+    "backgroundColor": "#FBF8F1",
+    "imageWidth": 120
+  },
+  "storageNamespace": "qalam-e-raza-ke-shahkar",
+  "audio": {
+    "enabled": false,
+    "downloadTool": "yt-dlp",
+    "sourceRepository": null,
+    "playlists": []
+  },
+  "ui": {
+    "tagline": "Qalam e Raza ki numaya kitaabein",
+    "homeEyebrow": "QALAM E RAZA KE SHAHKAR",
+    "homeTitle": "Qalam e Raza Ke Shahkar",
+    "homeDescription": "Imam Ahmad Raza Khan ki ilm-o-adab se bharpur kitaabein, mukammal matn ke saath.",
+    "readYourWayEyebrow": "READ YOUR WAY",
+    "readYourWayDescription": "Use the progress bar to move anywhere in a book. Your place and reading settings are saved on this device.",
+    "libraryEyebrow": "LIBRARY",
+    "libraryTitle": "Qalam e Raza collection",
+    "libraryDescription": "Qalam e Raza ki kitaabein ek jagah par padhein.",
+    "collectionTitle": "Kitaabein",
+    "editionLabel": "edition",
+    "editionsLabel": "editions",
+    "searchEyebrow": "SEARCH",
+    "searchTitle": "Find a topic or phrase",
+    "searchDescription": "Is collection ki kitaabon mein topic ya lafz dhoondhein.",
+    "searchSuggestions": [
+      "Allah",
+      "Rasool ﷺ",
+      "Aqeeda",
+      "Ilm"
+    ],
+    "emptyLibrary": "No edition matches that search.",
+    "bookDescriptions": {
+      "al-amnu-wal-ula": "Al Amnu wal Ula — Imam Ahmad Raza Khan ki Roman Urdu kitab.",
+      "addawatul-makkiyyah": "Addawlatul Makkiyyah — Imam Ahmad Raza Khan ki Roman Urdu kitab."
+    },
+    "fallbackBookDescription": "Qalam e Raza Ke Shahkar ki ek kitab."
+  },
+  "palette": {
+    "light": {
+      "text": "#28251E",
+      "background": "#FBF8F1",
+      "backgroundElement": "#FFFDF8",
+      "backgroundSelected": "#F2ECDF",
+      "backgroundMuted": "#F2ECDF",
+      "textSecondary": "#5F5A50",
+      "textTertiary": "#777266",
+      "border": "#E6DFD1",
+      "heroText": "#FBF8F1",
+      "heroMuted": "#D8D0C1"
+    },
+    "dark": {
+      "text": "#F3EEE4",
+      "background": "#1C1A16",
+      "backgroundElement": "#25231E",
+      "backgroundSelected": "#302D26",
+      "backgroundMuted": "#2A2722",
+      "textSecondary": "#D0C9BA",
+      "textTertiary": "#A8A195",
+      "border": "#3A3731",
+      "heroText": "#FBF8F1",
+      "heroMuted": "#D8D0C1"
+    },
+    "accent": "#A87532",
+    "accentStrong": "#805522",
+    "accentSoft": "#E8D6B5",
+    "inkGreen": "#495748",
+    "paper": "#EEE5D5",
+    "line": "#E6DFD1",
+    "danger": "#A24A3F",
+    "white": "#FFFFFF"
+  }
+}

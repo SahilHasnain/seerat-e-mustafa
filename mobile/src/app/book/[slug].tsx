@@ -18,7 +18,7 @@ import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Eyebrow, Heading, Page, useAppColors } from '@/components/ui';
 import { Fonts, MaxContentWidth, Palette, ReadingWidth } from '@/constants/theme';
 import { brand } from '@/lib/brand';
-import { getBook, getSectionSummary, normalizeSearchText } from '@/lib/content';
+import { getBook, getRelatedBooks, getSectionSummary, normalizeSearchText } from '@/lib/content';
 import type { Book, BookBlock, BookSection, SourceRun } from '@/lib/content-types';
 import {
   defaultSettings,
@@ -74,8 +74,10 @@ function Reader({ book, requestedSectionNo }: { book: Book; requestedSectionNo?:
   const [tocOpen, setTocOpen] = useState(false);
   const [tocQuery, setTocQuery] = useState('');
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [languageOpen, setLanguageOpen] = useState(false);
   const [currentSection, setCurrentSection] = useState<BookSection>(book.sections[0] ?? emptySection(book));
   const [scrollRatio, setScrollRatio] = useState(0);
+  const relatedBooks = getRelatedBooks(book);
 
   const rtl = book.isRtl;
   const textDirectionStyle = useMemo(
@@ -292,6 +294,15 @@ function Reader({ book, requestedSectionNo }: { book: Book; requestedSectionNo?:
               {currentSection.title}
             </Text>
           </View>
+          {relatedBooks.length > 1 ? (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel="Choose language"
+              onPress={() => setLanguageOpen(true)}
+              style={({ pressed }) => [styles.languageButton, { borderColor: colors.border }, pressed && styles.pressed]}>
+              <Text style={[styles.languageButtonText, { color: colors.text }]}>{book.language}</Text>
+            </Pressable>
+          ) : null}
         </View>
       </View>
 
@@ -312,7 +323,7 @@ function Reader({ book, requestedSectionNo }: { book: Book; requestedSectionNo?:
         }}
         scrollEventThrottle={32}>
         <View style={styles.article}>
-          <Eyebrow>SEERAT LIBRARY</Eyebrow>
+           <Eyebrow>SEERAT LIBRARY</Eyebrow>
           <Text style={[styles.title, { color: colors.text, ...textDirectionStyle }]}>{book.title}</Text>
           <Text style={[styles.byline, { color: colors.textTertiary, ...textDirectionStyle }]}>
             {book.author} · {book.language}
@@ -542,6 +553,44 @@ function Reader({ book, requestedSectionNo }: { book: Book; requestedSectionNo?:
         </View>
       </Modal>
 
+      <Modal visible={languageOpen} transparent animationType="fade" onRequestClose={() => setLanguageOpen(false)}>
+        <Pressable style={styles.languageBackdrop} onPress={() => setLanguageOpen(false)}>
+          <Pressable
+            style={[styles.languageSheet, { backgroundColor: colors.background, borderColor: colors.border }]}
+            onPress={(event) => event.stopPropagation()}>
+            <Eyebrow>LANGUAGE</Eyebrow>
+            <Heading style={styles.languageTitle}>Choose edition</Heading>
+            {relatedBooks.map((candidate) => {
+              const active = candidate.slug === book.slug;
+              return (
+                <Pressable
+                  key={candidate.slug}
+                  accessibilityRole="button"
+                  onPress={() => {
+                    setLanguageOpen(false);
+                    if (!active) {
+                      router.replace({
+                        pathname: '/book/[slug]',
+                        params: { slug: candidate.slug, sectionNo: String(currentSection.number) },
+                      });
+                    }
+                  }}
+                  style={[
+                    styles.languageRow,
+                    { borderColor: active ? Palette.accentSoft : colors.border, backgroundColor: active ? Palette.accentSoft : colors.backgroundElement },
+                  ]}>
+                  <View style={styles.languageCopy}>
+                    <Text style={[styles.languageName, { color: colors.text }]}>{candidate.language}</Text>
+                    <Text style={[styles.languageBook, { color: colors.textSecondary }]} numberOfLines={1}>{candidate.title}</Text>
+                  </View>
+                  {active ? <Text style={[styles.current, { color: Palette.accentStrong }]}>Current</Text> : null}
+                </Pressable>
+              );
+            })}
+          </Pressable>
+        </Pressable>
+      </Modal>
+
     </SafeAreaView>
   );
 }
@@ -604,6 +653,8 @@ const styles = StyleSheet.create({
   topTitle: { flex: 1, gap: 2 },
   topBook: { fontSize: 10, fontWeight: '700', letterSpacing: 1.2 },
   topSection: { fontFamily: Fonts.serif, fontSize: 17 },
+  languageButton: { maxWidth: 96, borderWidth: 1, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 7 },
+  languageButtonText: { fontSize: 11, fontWeight: '700' },
   content: { width: '100%', maxWidth: MaxContentWidth, alignSelf: 'center', paddingHorizontal: 20, paddingTop: 20 },
   article: { width: '100%', maxWidth: ReadingWidth, alignSelf: 'center' },
   title: { fontFamily: Fonts.serif, fontSize: 42, lineHeight: 50, fontWeight: '400', marginTop: 8, marginBottom: 10 },
@@ -674,6 +725,13 @@ const styles = StyleSheet.create({
   closeText: { fontSize: 13, fontWeight: '700' },
   sheetSearch: { marginHorizontal: 20, borderWidth: 1, borderRadius: 6, paddingHorizontal: 12, justifyContent: 'center' },
   sheetList: { paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, gap: 8 },
+  languageBackdrop: { flex: 1, justifyContent: 'center', padding: 20, backgroundColor: 'rgba(40,37,30,0.3)' },
+  languageSheet: { width: '100%', maxWidth: 520, alignSelf: 'center', borderWidth: 1, borderRadius: 10, padding: 18, gap: 10 },
+  languageTitle: { fontSize: 27, lineHeight: 33, marginTop: 0, marginBottom: 4 },
+  languageRow: { minHeight: 56, borderWidth: 1, borderRadius: 6, paddingHorizontal: 12, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
+  languageCopy: { flex: 1, gap: 3 },
+  languageName: { fontSize: 15, fontWeight: '700' },
+  languageBook: { fontSize: 12 },
   sheetRow: { minHeight: 54, borderWidth: 1, borderRadius: 6, paddingHorizontal: 12, paddingVertical: 10, flexDirection: 'row', alignItems: 'center', gap: 12 },
   sheetNumber: { minWidth: 28, fontSize: 11, fontWeight: '700' },
   sheetRowTitle: { flex: 1, fontFamily: Fonts.serif, fontSize: 14, lineHeight: 20 },

@@ -9,11 +9,11 @@
   },
   "assets": {
     "icon": "./brands/trust-in-allah/assets/images/icon.png",
-    "splash": "./brands/trust-in-allah/assets/images/splash-icon.png",
-    "adaptiveForeground": "./brands/trust-in-allah/assets/images/android-icon-foreground.png",
-    "adaptiveBackground": "./brands/trust-in-allah/assets/images/android-icon-background.png",
-    "adaptiveMonochrome": "./brands/trust-in-allah/assets/images/android-icon-monochrome.png",
-    "favicon": "./brands/trust-in-allah/assets/images/favicon.png",
+    "splash": "./brands/trust-in-allah/assets/images/icon.png",
+    "adaptiveForeground": "./brands/trust-in-allah/assets/images/icon.png",
+    "adaptiveBackground": "./brands/trust-in-allah/assets/images/icon.png",
+    "adaptiveMonochrome": "./brands/trust-in-allah/assets/images/icon.png",
+    "favicon": "./brands/trust-in-allah/assets/images/icon.png",
     "cover": "./brands/trust-in-allah/assets/images/seerate-mustafa.png"
   },
   "splash": {
@@ -21,25 +21,37 @@
     "imageWidth": 120
   },
   "storageNamespace": "trust-in-allah",
+  "audio": {
+    "enabled": false,
+    "downloadTool": "yt-dlp",
+    "sourceRepository": null,
+    "playlists": []
+  },
   "ui": {
     "tagline": "Trust and reliance on Allah",
     "homeEyebrow": "TRUST IN ALLAH",
     "homeTitle": "Trust in Allah",
-    "homeDescription": "This brand is ready for its source database. Complete content will appear here once it is added.",
+    "homeDescription": "Read Tawakkul: The Missing Peace in the Journey of Life, with complete source text preserved for calm, continuous reading.",
     "readYourWayEyebrow": "READ YOUR WAY",
     "readYourWayDescription": "Use the progress bar to move anywhere in a book. Your place and reading settings are saved on this device.",
     "libraryEyebrow": "LIBRARY",
     "libraryTitle": "The collection",
-    "libraryDescription": "Content will appear here when the Trust in Allah database is added.",
+    "libraryDescription": "Read the Trust in Allah collection one topic at a time.",
     "collectionTitle": "The collection",
     "editionLabel": "edition",
     "editionsLabel": "editions",
     "searchEyebrow": "SEARCH",
     "searchTitle": "Find a topic or phrase",
-    "searchDescription": "Search will work here once the source database is added.",
-    "searchSuggestions": [],
-    "emptyLibrary": "No content has been added yet.",
-    "bookDescriptions": {},
+    "searchDescription": "Search across the Trust in Allah collection.",
+    "searchSuggestions": [
+      "Tawakkul",
+      "peace",
+      "Allah"
+    ],
+    "emptyLibrary": "No edition matches that search.",
+    "bookDescriptions": {
+      "tawakkul-the-missing-peace": "Tawakkul: The Missing Peace in the Journey of Life by Shaykh Faheem."
+    },
     "fallbackBookDescription": "An edition in the Trust in Allah library."
   },
   "palette": {

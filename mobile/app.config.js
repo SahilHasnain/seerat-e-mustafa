@@ -17,23 +17,12 @@ const assertAsset = (assetPath, label) => {
   return assetPath;
 };
 
-const appIcon = assertAsset(`${assetRoot}/images/icon.png`, 'app icon');
-const splashIcon = assertAsset(`${assetRoot}/images/splash-icon.png`, 'splash icon');
-const adaptiveForeground = assertAsset(
-  `${assetRoot}/images/android-icon-foreground.png`,
-  'adaptive icon foreground',
-);
-const adaptiveBackground = assertAsset(
-  `${assetRoot}/images/android-icon-background.png`,
-  'adaptive icon background',
-);
-const adaptiveMonochrome = assertAsset(
-  `${assetRoot}/images/android-icon-monochrome.png`,
-  'adaptive icon monochrome',
-);
-const favicon = fs.existsSync(path.join(__dirname, `${assetRoot}/images/favicon.png`))
-  ? `${assetRoot}/images/favicon.png`
-  : appIcon;
+const appIcon = assertAsset(brand.assets.icon, 'app icon');
+const splashIcon = assertAsset(brand.assets.icon, 'splash icon');
+const adaptiveForeground = assertAsset(brand.assets.icon, 'adaptive icon foreground');
+const adaptiveBackground = assertAsset(brand.assets.icon, 'adaptive icon background');
+const adaptiveMonochrome = assertAsset(brand.assets.icon, 'adaptive icon monochrome');
+const favicon = assertAsset(brand.assets.icon, 'favicon');
 const iosIcon = fs.existsSync(path.join(__dirname, `${assetRoot}/expo.icon/icon.json`))
   ? `${assetRoot}/expo.icon`
   : undefined;
@@ -43,6 +32,9 @@ if (!brand.app?.name || !brand.app?.slug || !brand.app?.scheme) {
 }
 if (!brand.storageNamespace) {
   throw new Error(`Project "${projectId}" is missing a storage namespace`);
+}
+if (!brand.audio || typeof brand.audio.enabled !== 'boolean' || !Array.isArray(brand.audio.playlists)) {
+  throw new Error(`Project "${projectId}" is missing audio feature configuration`);
 }
 if (!brand.ui?.tagline || !brand.ui?.homeTitle || !brand.ui?.libraryTitle || !brand.ui?.searchTitle) {
   throw new Error(`Project "${projectId}" is missing UI copy configuration`);
@@ -104,6 +96,14 @@ module.exports = {
     web,
     plugins: [
       'expo-router',
+      [
+        'expo-audio',
+        {
+          enableBackgroundPlayback: true,
+          enableBackgroundRecording: false,
+          recordAudioAndroid: false,
+        },
+      ],
       [
         'expo-splash-screen',
         {

@@ -127,7 +127,7 @@ export default function SearchScreen() {
               <Text style={[styles.book, { color: Palette.accentStrong }]} numberOfLines={1}>{result.book.title}</Text>
               <Text style={[styles.resultTitle, { color: colors.text }]} numberOfLines={2}>{result.section.title}</Text>
               <BodyText style={styles.snippet} numberOfLines={3}>{result.snippet}</BodyText>
-              <Text style={[styles.open, { color: Palette.accentStrong }]}>Open in reader →</Text>
+              <Text style={[styles.open, { color: Palette.accentStrong }]}>Open in reader {'>'}</Text>
             </Pressable>
           ))}
         </View>

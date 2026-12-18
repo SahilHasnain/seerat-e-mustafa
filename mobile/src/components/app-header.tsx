@@ -5,34 +5,36 @@ import { Image, Platform, Pressable, StyleSheet, Text, View, type ImageSourcePro
 import { useAppColors } from '@/components/ui';
 import { Fonts, MaxContentWidth, Palette } from '@/constants/theme';
 import { brand } from '@/lib/brand';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 const brandMarks: Record<string, ImageSourcePropType> = {
+  'qalam-e-raza-ke-shahkar': require('../../brands/qalam-e-raza-ke-shahkar/assets/images/icon.png'),
   'seerat-e-mustafa': require('../../brands/seerat-e-mustafa/assets/images/icon.png'),
   'trust-in-allah': require('../../brands/trust-in-allah/assets/images/icon.png'),
 };
 
-export default function AppHeader({ showSearch = true, subtle = false }: { showSearch?: boolean; subtle?: boolean }) {
+export default function AppHeader({ showSearch = true }: { showSearch?: boolean }) {
   const colors = useAppColors();
+  const insets = useSafeAreaInsets();
 
   return (
     <View
       style={[
         styles.header,
         Platform.OS === 'web' && styles.sticky,
-        { backgroundColor: colors.background, borderBottomColor: colors.border },
+        { backgroundColor: colors.background, borderBottomColor: colors.border, paddingTop: insets.top },
       ]}>
       <View style={[styles.inner, { maxWidth: MaxContentWidth }]}>
-        <Pressable
+          <Pressable
           accessibilityRole="button"
           accessibilityLabel="Go to home"
           onPress={() => router.push('/')}
-          style={({ pressed }) => [styles.brand, pressed && styles.pressed]}>
-          <Image source={brandMarks[brand.id] ?? brandMarks['seerat-e-mustafa']} style={styles.mark} resizeMode="contain" />
-          <Text style={[styles.brandText, { color: colors.text }]}>{brand.app.name}</Text>
-        </Pressable>
+            style={({ pressed }) => [styles.brand, pressed && styles.pressed]}>
+            <Image source={brandMarks[brand.id] ?? brandMarks['seerat-e-mustafa']} style={styles.mark} resizeMode="contain" />
+            <Text style={[styles.brandText, { color: colors.text }]}>{brand.app.name}</Text>
+          </Pressable>
 
         <View style={styles.actions}>
-          {!subtle ? <Text style={[styles.note, { color: colors.textTertiary }]}>{brand.ui.tagline}</Text> : null}
           {showSearch ? (
             <Pressable
               accessibilityRole="button"
@@ -68,7 +70,6 @@ const styles = StyleSheet.create({
   mark: { width: 34, height: 34, borderRadius: 6 },
   brandText: { fontFamily: Fonts.serif, fontSize: 21, fontWeight: '400' },
   actions: { flexDirection: 'row', alignItems: 'center', gap: 14 },
-  note: { fontSize: 11, letterSpacing: 0.2, display: 'flex' as never },
   iconButton: { width: 38, height: 38, borderRadius: 6, borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   pressed: { opacity: 0.7 },
   accent: { color: Palette.accentStrong },

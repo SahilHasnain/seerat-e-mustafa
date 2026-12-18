@@ -6,6 +6,7 @@
     "@expo/ui": "~57.0.26",
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~57.0.34",
+    "expo-audio": "~57.0.5",
     "expo-constants": "~57.0.25",
     "expo-device": "~57.0.2",
     "expo-font": "~57.0.4",
@@ -36,6 +37,8 @@
   },
   "scripts": {
     "start": "node scripts/project.js start",
+    "start:seerat-e-mustafa": "node scripts/project.js start seerat-e-mustafa",
+    "start:trust-in-allah": "node scripts/project.js start trust-in-allah",
     "android": "node scripts/project.js start --android",
     "ios": "node scripts/project.js start --ios",
     "web": "node scripts/project.js start --web",

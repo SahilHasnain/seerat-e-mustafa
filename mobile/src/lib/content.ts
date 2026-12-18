@@ -3,8 +3,10 @@ import { brand, projectId } from '@/lib/brand';
 
 import { sourceBooks as seeratSourceBooks } from '../../brands/seerat-e-mustafa/content/books.generated';
 import { sourceBooks as trustSourceBooks } from '../../brands/trust-in-allah/content/books.generated';
+import { sourceBooks as qalamSourceBooks } from '../../brands/qalam-e-raza-ke-shahkar/content/books.generated';
 
 const sourceBooksByBrand: Record<string, readonly SourceBook[]> = {
+  'qalam-e-raza-ke-shahkar': qalamSourceBooks,
   'seerat-e-mustafa': seeratSourceBooks,
   'trust-in-allah': trustSourceBooks,
 };
@@ -71,6 +73,13 @@ export const books: readonly Book[] = selectedSourceBooks.map(prepareBook);
 export function getBook(slug: string | undefined | null): Book | undefined {
   if (!slug) return undefined;
   return books.find((book) => book.slug === slug);
+}
+
+export function getRelatedBooks(book: Book): readonly Book[] {
+  if (book.slug.startsWith('shifa-shareef-')) {
+    return books.filter((candidate) => candidate.slug.startsWith('shifa-shareef-'));
+  }
+  return [book];
 }
 
 export function getLanguages(): string[] {

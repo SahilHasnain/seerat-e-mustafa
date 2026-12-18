@@ -9,11 +9,11 @@
   },
   "assets": {
     "icon": "./brands/seerat-e-mustafa/assets/images/icon.png",
-    "splash": "./brands/seerat-e-mustafa/assets/images/splash-icon.png",
-    "adaptiveForeground": "./brands/seerat-e-mustafa/assets/images/android-icon-foreground.png",
-    "adaptiveBackground": "./brands/seerat-e-mustafa/assets/images/android-icon-background.png",
-    "adaptiveMonochrome": "./brands/seerat-e-mustafa/assets/images/android-icon-monochrome.png",
-    "favicon": "./brands/seerat-e-mustafa/assets/images/favicon.png",
+    "splash": "./brands/seerat-e-mustafa/assets/images/icon.png",
+    "adaptiveForeground": "./brands/seerat-e-mustafa/assets/images/icon.png",
+    "adaptiveBackground": "./brands/seerat-e-mustafa/assets/images/icon.png",
+    "adaptiveMonochrome": "./brands/seerat-e-mustafa/assets/images/icon.png",
+    "favicon": "./brands/seerat-e-mustafa/assets/images/icon.png",
     "cover": "./brands/seerat-e-mustafa/assets/images/seerate-mustafa.png"
   },
   "splash": {
@@ -21,6 +21,23 @@
     "imageWidth": 120
   },
   "storageNamespace": "seerat-e-mustafa",
+  "audio": {
+    "enabled": true,
+    "downloadTool": "yt-dlp",
+    "sourceRepository": "https://raw.githubusercontent.com/SahilHasnain/seerate-mustafa-assets/main",
+    "playlists": [
+      {
+        "id": "shifa-shareef-series",
+        "title": "Shifa Shareef Series",
+        "youtubePlaylistUrl": "https://youtube.com/playlist?list=PLdn9K-wluuapyKZv0fvsgjxooY0t39neI&si=WTftHGnRmRrQJJM3"
+      },
+      {
+        "id": "shamail-e-tirmizi-series",
+        "title": "Shamail e Tirmizi Series",
+        "youtubePlaylistUrl": "https://youtube.com/playlist?list=PLdn9K-wluuaqAVMgNNYYt2tN3a9eNHGas&si=c9g1mM2yhpm1yO3v"
+      }
+    ]
+  },
   "ui": {
     "tagline": "A Seerat library",
     "homeEyebrow": "THE SEERAT LIBRARY",
@@ -37,7 +54,13 @@
     "searchEyebrow": "SEARCH",
     "searchTitle": "Find a topic or phrase",
     "searchDescription": "Search across every Seerat edition in the library.",
-    "searchSuggestions": ["Seerat", "Hijrat", "Badr", "Uhud", "Shifa"],
+    "searchSuggestions": [
+      "Seerat",
+      "Hijrat",
+      "Badr",
+      "Uhud",
+      "Shifa"
+    ],
     "emptyLibrary": "No edition matches that search.",
     "bookDescriptions": {
       "seerate-mustafa": "A Roman Urdu Seerat of the Beloved Messenger ﷺ, arranged into topics for calm, continuous reading.",

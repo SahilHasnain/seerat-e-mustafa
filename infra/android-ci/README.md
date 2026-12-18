@@ -34,7 +34,7 @@ When **increment_version_code** is enabled, the workflow bumps `app.versionCode`
 
 ## GitHub Actions secrets
 
-Set these in the matching `android-<brand-id>` GitHub environment:
+Set these as repository-level GitHub Actions secrets:
 
 - ANDROID_KEYSTORE_BASE64
 - ANDROID_KEYSTORE_PASSWORD
@@ -43,7 +43,7 @@ Set these in the matching `android-<brand-id>` GitHub environment:
 - PLAY_STORE_JSON_BASE64 (required only when deploying to Google Play)
 - GOOGLE_SERVICES_JSON_BASE64 when the selected brand config declares `app.googleServicesFile`.
 
-The workflow defaults to the production Play track. Set the repository variable PLAY_TRACK to change it. The service account must have access to the selected brand's Play Console package.
+This workflow intentionally does not use GitHub environments. The workflow defaults to the production Play track. Set the repository variable PLAY_TRACK to change it. The service account must have access to the selected brand's Play Console package.
 
 ## Run it
 

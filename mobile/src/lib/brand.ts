@@ -2,8 +2,17 @@ import Constants from 'expo-constants';
 
 import seeratBrand from '../../brands/seerat-e-mustafa/brand.json';
 import trustBrand from '../../brands/trust-in-allah/brand.json';
+import qalamBrand from '../../brands/qalam-e-raza-ke-shahkar/brand.json';
 
 type Palette = typeof seeratBrand.palette;
+
+export type AudioPlaylist = {
+  id: string;
+  title: string;
+  description?: string;
+  youtubePlaylistUrl?: string | null;
+  manifestPath?: string | null;
+};
 
 export type BrandConfig = {
   id: string;
@@ -22,6 +31,12 @@ export type BrandConfig = {
     imageWidth: number;
   };
   storageNamespace: string;
+  audio: {
+    enabled: boolean;
+    downloadTool: 'yt-dlp';
+    sourceRepository?: string | null;
+    playlists: AudioPlaylist[];
+  };
   ui: {
     tagline: string;
     homeEyebrow: string;
@@ -47,6 +62,7 @@ export type BrandConfig = {
 };
 
 const catalog: Record<string, BrandConfig> = {
+  'qalam-e-raza-ke-shahkar': qalamBrand as BrandConfig,
   'seerat-e-mustafa': seeratBrand as BrandConfig,
   'trust-in-allah': trustBrand as BrandConfig,
 };
