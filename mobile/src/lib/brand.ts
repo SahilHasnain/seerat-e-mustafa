@@ -39,6 +39,7 @@ export type BrandConfig = {
   };
   ui: {
     tagline: string;
+    headerTitle: string;
     homeEyebrow: string;
     homeTitle: string;
     homeDescription: string;

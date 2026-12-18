@@ -31,7 +31,7 @@ export default function AppHeader({ showSearch = true }: { showSearch?: boolean 
           onPress={() => router.push('/')}
             style={({ pressed }) => [styles.brand, pressed && styles.pressed]}>
             <Image source={brandMarks[brand.id] ?? brandMarks['seerat-e-mustafa']} style={styles.mark} resizeMode="contain" />
-            <Text style={[styles.brandText, { color: colors.text }]}>{brand.app.name}</Text>
+            <Text style={[styles.brandText, { color: colors.text }]}>{brand.ui.headerTitle}</Text>
           </Pressable>
 
         <View style={styles.actions}>

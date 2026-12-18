@@ -4,7 +4,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import AppHeader from '@/components/app-header';
 import BookCover from '@/components/book-cover';
-import { AppButton, BodyText, Card, Eyebrow, Heading, Pill, SectionTitle, useAppColors } from '@/components/ui';
+import { BodyText, Card, Eyebrow, Heading, Pill, SectionTitle, useAppColors } from '@/components/ui';
 import { Fonts, MaxContentWidth, Palette } from '@/constants/theme';
 import { brand } from '@/lib/brand';
 import { books, getBook, getBookProgressLabel } from '@/lib/content';
@@ -30,15 +30,19 @@ export default function HomeScreen() {
 
   const lastBook = lastRead ? getBook(lastRead.slug) : undefined;
   const canContinue = Boolean(lastBook && lastRead && lastRead.ratio > 0.002);
+  const primaryBook = canContinue && lastBook ? lastBook : featured;
+  const primaryEyebrow = canContinue ? 'CONTINUE READING' : 'START READING';
+  const primaryTitle = canContinue ? lastRead?.title : featured?.title;
+  const primaryMeta = canContinue
+    ? `${lastBook?.title} · ${Math.round((lastRead?.ratio ?? 0) * 100)}%`
+    : 'Open the first edition in the collection';
 
   return (
     <ScrollView style={{ backgroundColor: colors.background }} contentContainerStyle={[styles.content, { maxWidth: MaxContentWidth }]}>
       <AppHeader />
 
       <View style={styles.hero}>
-        <Eyebrow>{brand.ui.homeEyebrow}</Eyebrow>
         <Heading style={styles.title}>{brand.ui.homeTitle}</Heading>
-        <BodyText style={styles.lead}>{brand.ui.homeDescription}</BodyText>
       </View>
 
       {books.length === 0 ? (
@@ -47,51 +51,25 @@ export default function HomeScreen() {
         </Card>
       ) : null}
 
-      {canContinue && lastBook ? (
+      {primaryBook ? (
         <Pressable
           accessibilityRole="button"
-          onPress={() => router.push(`/book/${lastBook.slug}`)}
+          onPress={() => router.push(`/book/${primaryBook.slug}`)}
           style={({ pressed }) => [
-            styles.resumeCard,
+            styles.primaryCard,
             { backgroundColor: colors.backgroundElement, borderColor: Palette.accentSoft },
             pressed && styles.pressed,
           ]}>
-          <View style={styles.resumeText}>
-            <Eyebrow>CONTINUE READING</Eyebrow>
-            <Text style={[styles.resumeTitle, { color: colors.text }]} numberOfLines={1}>{lastRead?.title}</Text>
-            <Text style={[styles.resumeMeta, { color: colors.textTertiary }]}>
-              {lastBook.title} · {Math.round((lastRead?.ratio ?? 0) * 100)}%
-            </Text>
+          <View style={styles.primaryText}>
+            <Eyebrow>{primaryEyebrow}</Eyebrow>
+            <Text style={[styles.primaryTitle, { color: colors.text }]} numberOfLines={1}>{primaryTitle}</Text>
+            <Text style={[styles.primaryMeta, { color: colors.textTertiary }]} numberOfLines={1}>{primaryMeta}</Text>
           </View>
-           <Text style={{ color: Palette.accentStrong, fontSize: 22 }}>{'>'}</Text>
+          <Text style={[styles.primaryArrow, { color: Palette.accentStrong }]}>{'>'}</Text>
         </Pressable>
       ) : null}
 
-      {featured ? (
-        <Card style={styles.feature}>
-          <View style={styles.featureCopy}>
-            <Eyebrow>FEATURED {brand.ui.editionLabel.toUpperCase()}</Eyebrow>
-            <Heading style={styles.featureTitle}>{featured.title}</Heading>
-            <Text style={[styles.featureAuthor, { color: colors.textTertiary }]}>{featured.author}</Text>
-            <BodyText style={styles.featureDescription}>{featured.description}</BodyText>
-            <AppButton
-              style={styles.featureButton}
-              onPress={() => router.push(`/book/${featured.slug}`)}
-              accessibilityLabel={`Read ${featured.title}`}>
-              {canContinue && lastBook?.slug === featured.slug ? 'Continue reading' : 'Start reading'} {'>'}
-            </AppButton>
-          </View>
-        </Card>
-      ) : null}
-
-      <SectionTitle
-        title={brand.ui.collectionTitle}
-        action={
-          <Text style={[styles.count, { color: colors.textTertiary }]}>
-            {books.length} {books.length === 1 ? brand.ui.editionLabel : brand.ui.editionsLabel}
-          </Text>
-        }
-      />
+      <SectionTitle title={brand.ui.collectionTitle} />
       <View style={styles.collection}>
         {books.map((book) => (
           <Pressable
@@ -113,20 +91,15 @@ export default function HomeScreen() {
         ))}
       </View>
 
-      <Card style={styles.note}>
-        <Eyebrow>{brand.ui.readYourWayEyebrow}</Eyebrow>
-        <BodyText>{brand.ui.readYourWayDescription}</BodyText>
-      </Card>
     </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  content: { width: '100%', alignSelf: 'center', paddingHorizontal: 20, paddingBottom: 36, gap: 22 },
-  hero: { gap: 10, paddingTop: 12 },
-  title: { fontSize: 42, lineHeight: 48 },
-  lead: { maxWidth: 560 },
-  resumeCard: {
+  content: { width: '100%', alignSelf: 'center', paddingHorizontal: 20, paddingBottom: 36, gap: 18 },
+  hero: { paddingTop: 6 },
+  title: { fontSize: 32, lineHeight: 38 },
+  primaryCard: {
     minHeight: 74,
     borderRadius: 6,
     borderWidth: 1,
@@ -136,16 +109,10 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 12,
   },
-  resumeText: { flex: 1, gap: 3 },
-  resumeTitle: { fontFamily: Fonts.serif, fontSize: 20 },
-  resumeMeta: { fontSize: 12 },
-  feature: { padding: 16 },
-  featureCopy: { gap: 6 },
-  featureTitle: { fontSize: 28, lineHeight: 34 },
-  featureAuthor: { fontSize: 12 },
-  featureDescription: { fontSize: 13, lineHeight: 21 },
-  featureButton: { alignSelf: 'flex-start', minHeight: 42, paddingHorizontal: 16, marginTop: 4 },
-  count: { fontSize: 12, fontWeight: '600' },
+  primaryText: { flex: 1, gap: 3 },
+  primaryTitle: { fontFamily: Fonts.serif, fontSize: 20 },
+  primaryMeta: { fontSize: 12 },
+  primaryArrow: { fontSize: 22 },
   collection: { gap: 10 },
   bookRow: {
     minHeight: 124,

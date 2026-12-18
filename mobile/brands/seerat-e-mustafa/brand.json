@@ -22,7 +22,7 @@
   },
   "storageNamespace": "seerat-e-mustafa",
   "audio": {
-    "enabled": true,
+    "enabled": false,
     "downloadTool": "yt-dlp",
     "sourceRepository": "https://raw.githubusercontent.com/SahilHasnain/seerate-mustafa-assets/main",
     "playlists": [
@@ -40,6 +40,7 @@
   },
   "ui": {
     "tagline": "A Seerat library",
+    "headerTitle": "Seerat e Mustafa",
     "homeEyebrow": "THE SEERAT LIBRARY",
     "homeTitle": "Stories of the Beloved Messenger ﷺ",
     "homeDescription": "Read complete Seerat books in their original wording, one calm topic after another.",
