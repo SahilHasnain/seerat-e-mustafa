@@ -5,7 +5,8 @@
     "slug": "seerat-e-mustafa",
     "scheme": "seeratemustafa",
     "shortName": "Seerat",
-    "versionCode": 1
+    "versionCode": 1,
+    "packageId": "com.mustafabio"
   },
   "assets": {
     "icon": "./brands/seerat-e-mustafa/assets/images/icon.png",

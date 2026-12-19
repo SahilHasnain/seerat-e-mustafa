@@ -5,7 +5,8 @@
     "slug": "trust-in-allah",
     "scheme": "trustinallah",
     "shortName": "Trust",
-    "versionCode": 1
+    "versionCode": 1,
+    "packageId": "com.tawakkul"
   },
   "assets": {
     "icon": "./brands/trust-in-allah/assets/images/icon.png",
