@@ -94,6 +94,7 @@ module.exports = {
     ios,
     android,
     web,
+    privacyPolicyUrl: brand.privacy?.policyUrl,
     plugins: [
       'expo-router',
       [

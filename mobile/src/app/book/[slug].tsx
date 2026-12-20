@@ -460,14 +460,14 @@ function Reader({ book, requestedSectionNo }: { book: Book; requestedSectionNo?:
           </>
         ) : null}
         {item.blocks.map((block) => (
-          <BlockView key={block.id} block={block} settings={settings} rtl={rtl} />
+            <BlockView key={block.id} block={block} settings={settings} rtl={rtl} urdu={book.language === 'Urdu'} />
         ))}
         {item.chunkIndex === item.chunkCount - 1 && item.section.number === book.sectionCount ? (
           <Text style={[styles.endMark, { color: colors.textTertiary }]}>End of this {brand.ui.editionLabel}</Text>
         ) : null}
       </View>
     ),
-    [book.sectionCount, colors.border, colors.text, colors.textTertiary, handleItemLayout, rtl, settings, textDirectionStyle]
+    [book.language, book.sectionCount, colors.border, colors.text, colors.textTertiary, handleItemLayout, rtl, settings, textDirectionStyle]
   );
 
   const renderTocItem = useCallback(
@@ -793,7 +793,7 @@ function Reader({ book, requestedSectionNo }: { book: Book; requestedSectionNo?:
   );
 }
 
-function BlockView({ block, settings, rtl }: { block: BookBlock; settings: ReaderSettings; rtl: boolean }) {
+function BlockView({ block, settings, rtl, urdu }: { block: BookBlock; settings: ReaderSettings; rtl: boolean; urdu: boolean }) {
   const colors = useAppColors();
   const directionStyle: { writingDirection: 'rtl' | 'ltr'; textAlign: 'right' | 'left' } = {
     writingDirection: rtl ? 'rtl' : 'ltr',
@@ -802,7 +802,7 @@ function BlockView({ block, settings, rtl }: { block: BookBlock; settings: Reade
 
   if (block.type === 'heading') {
     return (
-      <Text style={[styles.blockHeading, { color: colors.text, ...directionStyle }]}>
+      <Text style={[styles.blockHeading, urdu && { fontFamily: Fonts.urdu }, { color: colors.text, ...directionStyle }]}>
         {block.text}
       </Text>
     );
@@ -813,6 +813,7 @@ function BlockView({ block, settings, rtl }: { block: BookBlock; settings: Reade
       <Text
         style={[
           styles.bodyText,
+          urdu && { fontFamily: Fonts.urdu },
           { color: colors.text, fontSize: settings.fontSize, lineHeight: Math.round(settings.fontSize * settings.lineSpacing), ...directionStyle },
         ]}>
         {block.runs.map((run: SourceRun, index) => (
@@ -828,6 +829,7 @@ function BlockView({ block, settings, rtl }: { block: BookBlock; settings: Reade
     <Text
       style={[
         styles.bodyText,
+        urdu && { fontFamily: Fonts.urdu },
         { color: colors.text, fontSize: settings.fontSize, lineHeight: Math.round(settings.fontSize * settings.lineSpacing), ...directionStyle },
       ]}>
       {block.type === 'list' ? `• ${block.text}` : block.text}

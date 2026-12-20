@@ -26,18 +26,21 @@ export const Fonts = Platform.select({
   ios: {
     sans: 'system-ui',
     serif: 'ui-serif',
+    urdu: 'NotoNastaliqUrdu_400Regular',
     rounded: 'ui-rounded',
     mono: 'ui-monospace',
   },
   default: {
     sans: 'normal',
     serif: 'serif',
+    urdu: 'NotoNastaliqUrdu_400Regular',
     rounded: 'normal',
     mono: 'monospace',
   },
   web: {
     sans: 'var(--font-display)',
     serif: 'var(--font-serif)',
+    urdu: "'Noto Nastaliq Urdu', serif",
     rounded: 'var(--font-rounded)',
     mono: 'var(--font-mono)',
   },

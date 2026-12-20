@@ -89,5 +89,9 @@
     "line": "#E6DFD1",
     "danger": "#A24A3F",
     "white": "#FFFFFF"
+  },
+  "privacy": {
+    "policyUrl": "https://sahilhasnain.github.io/seerat-e-mustafa/privacy/qalam-e-raza-ke-shahkar/",
+    "contactEmail": "mdsahil1631@gmail.com"
   }
 }
