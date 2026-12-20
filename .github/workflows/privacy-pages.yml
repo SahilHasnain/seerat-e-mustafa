@@ -4,9 +4,9 @@ on:
   push:
     branches: [main]
     paths:
-      - "brands/*/brand.json"
-      - "docs/privacy-policy.template.html"
-      - "scripts/build-privacy-site.js"
+      - "mobile/brands/*/brand.json"
+      - "mobile/docs/privacy-policy.template.html"
+      - "mobile/scripts/build-privacy-site.js"
       - ".github/workflows/privacy-pages.yml"
   workflow_dispatch:
 
@@ -25,6 +25,9 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -33,6 +36,6 @@ jobs:
       - run: npm run build:privacy
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: privacy-site
+          path: mobile/privacy-site
       - id: deployment
         uses: actions/deploy-pages@v4
