@@ -2,6 +2,8 @@ import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import { StatusBar, useColorScheme } from 'react-native';
 import { NotoNastaliqUrdu_400Regular, useFonts } from '@expo-google-fonts/noto-nastaliq-urdu';
 import { Colors } from '@/constants/theme';
+import { AudioPlayerProvider } from '@/components/audio-player-provider';
+import MiniAudioPlayer from '@/components/mini-audio-player';
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
@@ -17,10 +19,13 @@ export default function RootLayout() {
         backgroundColor={colors.background}
         translucent={false}
       />
-      <Stack screenOptions={{ headerShown: false }}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="book/[slug]" />
-      </Stack>
+      <AudioPlayerProvider>
+        <Stack screenOptions={{ headerShown: false }}>
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="book/[slug]" />
+        </Stack>
+        <MiniAudioPlayer />
+      </AudioPlayerProvider>
     </ThemeProvider>
   );
 }

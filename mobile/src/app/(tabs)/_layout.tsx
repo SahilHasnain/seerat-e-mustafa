@@ -49,6 +49,7 @@ export default function TabLayout() {
         name="search"
         options={{
           title: 'Search',
+          href: brand.audio.enabled ? (null as unknown as undefined) : undefined,
           tabBarIcon: ({ color, size }) => (
             <SymbolView name={{ ios: 'magnifyingglass', android: 'search', web: 'search' }} size={size - 1} tintColor={color} />
           ),

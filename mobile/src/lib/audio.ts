@@ -4,7 +4,6 @@ export type AudioEntry = {
   playlistIndex: number;
   videoId: string;
   title: string;
-  youtubeUrl: string;
   audioUrl?: string | null;
   durationSeconds?: number | null;
   thumbnailUrl?: string | null;
@@ -16,6 +15,10 @@ export type AudioManifest = {
   title: string;
   entries: AudioEntry[];
 };
+
+export function formatAudioTitle(title: string) {
+  return title.replace(/\uFFFD/g, ' | ').replace(/\s{2,}/g, ' ').trim();
+}
 
 export function getManifestUrl(sourceRepository: string | null | undefined, playlist: AudioPlaylist): string | null {
   if (!sourceRepository) return null;

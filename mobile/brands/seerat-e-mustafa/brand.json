@@ -23,19 +23,17 @@
   },
   "storageNamespace": "seerat-e-mustafa",
   "audio": {
-    "enabled": false,
+    "enabled": true,
     "downloadTool": "yt-dlp",
     "sourceRepository": "https://raw.githubusercontent.com/SahilHasnain/seerate-mustafa-assets/main",
     "playlists": [
       {
         "id": "shifa-shareef-series",
-        "title": "Shifa Shareef Series",
-        "youtubePlaylistUrl": "https://youtube.com/playlist?list=PLdn9K-wluuapyKZv0fvsgjxooY0t39neI&si=WTftHGnRmRrQJJM3"
+        "title": "Shifa Shareef Series"
       },
       {
         "id": "shamail-e-tirmizi-series",
-        "title": "Shamail e Tirmizi Series",
-        "youtubePlaylistUrl": "https://youtube.com/playlist?list=PLdn9K-wluuaqAVMgNNYYt2tN3a9eNHGas&si=c9g1mM2yhpm1yO3v"
+        "title": "Shamail e Tirmizi Series"
       }
     ]
   },

@@ -7,6 +7,7 @@ const SETTINGS_KEY = `${PREFIX}settings`;
 const PROGRESS_KEY = `${PREFIX}progress`;
 const LAST_READ_KEY = `${PREFIX}last-read`;
 const BOOKMARKS_KEY = `${PREFIX}bookmarks`;
+const AUDIO_PROGRESS_PREFIX = `${PREFIX}audio-progress:`;
 
 export type ReaderSettings = {
   fontSize: number;
@@ -106,6 +107,33 @@ export async function toggleBookmark(bookmark: SavedBookmark): Promise<SavedBook
   const next = exists ? all.filter((item) => item.id !== bookmark.id) : [bookmark, ...all];
   await writeJson(BOOKMARKS_KEY, next);
   return next;
+}
+
+export async function getAudioProgress(videoId: string): Promise<number> {
+  try {
+    const value = await AsyncStorage.getItem(`${AUDIO_PROGRESS_PREFIX}${videoId}`);
+    const seconds = Number(value);
+    return Number.isFinite(seconds) && seconds > 0 ? seconds : 0;
+  } catch {
+    return 0;
+  }
+}
+
+export async function saveAudioProgress(videoId: string, seconds: number): Promise<void> {
+  if (!videoId || !Number.isFinite(seconds) || seconds <= 0) return;
+  try {
+    await AsyncStorage.setItem(`${AUDIO_PROGRESS_PREFIX}${videoId}`, String(Math.floor(seconds)));
+  } catch {
+    // Playback remains usable when storage is unavailable.
+  }
+}
+
+export async function clearAudioProgress(videoId: string): Promise<void> {
+  try {
+    await AsyncStorage.removeItem(`${AUDIO_PROGRESS_PREFIX}${videoId}`);
+  } catch {
+    // Playback remains usable when storage is unavailable.
+  }
 }
 
 function clamp(value: number, min: number, max: number): number {

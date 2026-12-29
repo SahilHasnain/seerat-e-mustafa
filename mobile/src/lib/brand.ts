@@ -10,7 +10,6 @@ export type AudioPlaylist = {
   id: string;
   title: string;
   description?: string;
-  youtubePlaylistUrl?: string | null;
   manifestPath?: string | null;
 };
 

@@ -3,7 +3,9 @@
   "main": "expo-router/entry",
   "version": "1.0.0",
   "dependencies": {
+    "@expo-google-fonts/noto-nastaliq-urdu": "^0.4.2",
     "@expo/ui": "~57.0.26",
+    "@expo/vector-icons": "^15.1.1",
     "@react-native-async-storage/async-storage": "2.2.0",
     "expo": "~57.0.34",
     "expo-audio": "~57.0.5",
@@ -27,8 +29,7 @@
     "react-native-safe-area-context": "~5.7.0",
     "react-native-screens": "~4.26.0",
     "react-native-web": "~0.21.0",
-    "react-native-worklets": "0.10.1",
-    "@expo-google-fonts/noto-nastaliq-urdu": "^0.4.2"
+    "react-native-worklets": "0.10.1"
   },
   "devDependencies": {
     "@types/react": "~19.2.2",
@@ -38,8 +39,8 @@
   },
   "scripts": {
     "start": "node scripts/project.js start",
-    "start:seerat-e-mustafa": "node scripts/project.js start seerat-e-mustafa",
-    "start:trust-in-allah": "node scripts/project.js start trust-in-allah",
+    "sm": "node scripts/project.js start seerat-e-mustafa",
+    "tw": "node scripts/project.js start trust-in-allah",
     "android": "node scripts/project.js start --android",
     "ios": "node scripts/project.js start --ios",
     "web": "node scripts/project.js start --web",

@@ -12,8 +12,7 @@ Audio is controlled by the selected brand's `audio` block in
     "playlists": [
       {
         "id": "shifa-shareef-series",
-        "title": "Shifa Shareef Series",
-        "youtubePlaylistUrl": null
+        "title": "Shifa Shareef Series"
       }
     ]
   }
@@ -32,13 +31,6 @@ Audio source repository:
 Published content base URL:
 
 `https://raw.githubusercontent.com/SahilHasnain/seerate-mustafa-assets/main`
-
-Configured playlist links:
-
-- Shifa Shareef Series:
-  `https://youtube.com/playlist?list=PLdn9K-wluuapyKZv0fvsgjxooY0t39neI&si=WTftHGnRmRrQJJM3`
-- Shamail e Tirmizi Series:
-  `https://youtube.com/playlist?list=PLdn9K-wluuaqAVMgNNYYt2tN3a9eNHGas&si=c9g1mM2yhpm1yO3v`
 
 Trust in Allah has audio disabled until its audio series are defined.
 
@@ -80,5 +72,4 @@ loads:
 ```
 
 Each manifest entry must include `audioUrl` pointing to the published audio
-file. The app keeps the YouTube playlist link only as a fallback/reference; it
-does not download from YouTube at runtime.
+file. The app selects a series from a menu and does not link to YouTube.
